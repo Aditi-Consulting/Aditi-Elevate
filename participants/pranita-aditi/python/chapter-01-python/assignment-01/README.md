@@ -15,7 +15,7 @@ It also validates marks between 0 and 100 and handles invalid input using except
 assignment-01/
 │
 ├── src/
-│   └── student_performance.py
+│   └── student_performance_analyzer.py
 │
 ├── tests/
 │   ├── __init__.py
@@ -31,7 +31,7 @@ assignment-01/
 3. Run the following command:
 
 ```bash
-python src/student_performance.py
+python src/student_performance_analyzer.py
 ```
 
 ## How to Run Unit Tests
