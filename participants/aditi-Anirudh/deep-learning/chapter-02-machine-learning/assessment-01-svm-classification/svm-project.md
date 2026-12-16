@@ -1,100 +1,116 @@
-# End-to-End SVM Classification Project
+# End-to-End Superstore Segment Classification Project
 
 ## 1. Problem Statement
 
-Predict whether a sales order is `Returned` or `Not Returned`.
-
-This binary classification project can help a business identify orders that may
-need a review or customer follow-up.
+Predict a customer's `Segment`: `Consumer`, `Corporate`, or `Home Office`,
+using sales-order characteristics.
 
 ## 2. Dataset Description
 
-The source is `datasets/sales.csv`. It contains 6,008 sales records with
-customer, product, region, payment, sales, cost, profit, and return fields.
+The source is Kaggle's
+[Superstore Dataset](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final),
+stored locally as `datasets/sales.csv`. The supplied file has 9,994 order-line
+records and 21 columns covering orders, shipping, customers, products,
+geography, sales, discounts, and profit.
 
-The target column is `return_status`. Identifier columns are excluded because
-they do not provide generalizable predictive information.
+The target is `Segment`. There are 793 unique customers; each customer belongs
+to one segment. Customer ID is retained only to create customer-separated
+training and test sets, never as a model feature.
 
-## 3. Data-Cleaning Process
+## 3. Data Cleaning
 
 The program:
 
-1. Loads the CSV with Pandas.
-2. Removes duplicate records.
-3. Removes rows with no target label.
-4. Converts invalid quantities, prices, discounts, and costs to missing values.
-5. Median-imputes missing numerical values.
-6. Most-frequent-imputes missing categorical values.
+1. Reads UTF-8 CSVs, falling back to Windows-1252 for the supplied Kaggle file.
+2. Verifies that required columns exist and that at least two target classes
+   are present.
+3. Removes duplicate rows and records missing the target.
+4. Parses order and shipping dates and extracts order month, order weekday, and
+   shipping duration.
+5. Imputes any missing numeric and categorical features inside the model
+   pipeline, fitted on training data only.
 
 ## 4. Exploratory Data Analysis
 
-The program prints:
+The script reports the dataset shape, number of customers, target counts,
+missing values, numeric descriptive statistics, and sales summaries by
+customer segment.
 
-- Dataset dimensions.
-- First five records.
-- Target-class counts.
-- Numerical descriptive statistics.
-- Missing-value counts.
+For the supplied file, the target counts are:
 
-Target counts should be reviewed because the `Returned` class is much smaller
-than `Not Returned`.
+- Consumer: 5,191
+- Corporate: 3,020
+- Home Office: 1,783
 
 ## 5. Feature Preparation
 
-- Numerical features are median-imputed and standardized.
-- Categorical features are most-frequent-imputed and one-hot encoded.
-- Identifier columns are removed.
-- The data is split 80% for training and 20% for testing.
-- Stratification preserves class proportions.
-- Class weights handle target imbalance.
+- Uses sales, quantity, discount, profit, shipping mode, city, state, region,
+  category, and sub-category, plus engineered date features.
+- Excludes customer names, customer IDs, product identifiers/names, row/order
+  IDs, and postal code from model features.
+- Median-imputes and standardizes numeric columns.
+- Most-frequent-imputes and one-hot encodes categorical columns.
+- Keeps all records for each customer on the same side of each validation
+  split to reduce customer-level data leakage.
 
 ## 6. Candidate Models
 
 ### Logistic Regression
 
-Used as an interpretable baseline. It provides a linear decision boundary.
+An interpretable linear baseline with balanced class weights.
 
-### Support Vector Machine
+### Linear SVM
 
-The primary model uses an RBF kernel. The RBF kernel can learn nonlinear
-decision boundaries. Feature scaling is required because SVM uses distances.
+The SVM candidate is `LinearSVC`, which is computationally practical for this
+dataset and one-hot encoded features. Numeric inputs are standardized because
+SVM is sensitive to feature scale.
 
-## 7. Evaluation Metrics
+## 7. Evaluation
 
-The project reports:
+The project reports accuracy, macro precision/recall/F1, weighted F1,
+classification reports, and confusion matrices. It also computes 5-fold
+stratified customer-grouped cross-validation using macro F1.
 
-- Accuracy
-- Weighted precision
-- Weighted recall
-- Weighted F1-score
-- 5-fold cross-validation F1-score
-- Confusion matrix
-- Classification report
+Macro F1 is used for model selection so each of the three segments contributes
+equally. The test metrics are kept separate from cross-validation for an
+unbiased final check.
 
-Weighted F1 is the main comparison metric because the target is imbalanced.
+## 8. Comparison and Recommendation
 
-## 8. Model Comparison
+The script prints a side-by-side comparison of both candidates. It recommends
+the candidate with the highest mean customer-grouped cross-validation macro
+F1, then provides held-out test results and per-class metrics for review.
 
-The script trains both candidates through a Scikit-learn pipeline and prints a
-side-by-side metric table. This ensures preprocessing is fitted only on
-training data and avoids data leakage.
+On the current dataset run, Linear SVM had a mean grouped cross-validation
+macro F1 of 0.3282 and a held-out test macro F1 of 0.3365 (accuracy 0.4347).
+Logistic Regression had a mean grouped cross-validation macro F1 of 0.3181.
+Linear SVM is the better of these two candidates, but its results are weak;
+its performance should not be presented as production-ready. Additional
+customer-level feature engineering and model evaluation would be needed.
 
-## 9. Final Recommendation
+## 9. Run the Project
 
-The script recommends the model with the highest weighted test F1-score.
-Cross-validation results and minority-class recall should also be considered
-before final deployment.
+Install dependencies from the repository root:
 
-## 10. SVM Algorithm Steps
+```powershell
+python -m pip install -r participants\aditi-Anirudh\deep-learning\chapter-02-machine-learning\assessment-01-svm-classification\requirements.txt
+```
 
-1. Load and clean the CSV.
-2. Separate features and target.
-3. Remove identifier columns.
-4. Encode categorical features.
-5. Impute and scale numerical features.
-6. Split and stratify the data.
-7. Fit the RBF SVM using the training set.
-8. Predict test-set labels.
-9. Calculate accuracy, precision, recall, F1-score, and the confusion matrix.
-10. Compare SVM against Logistic Regression.
-11. Recommend the stronger model.
+Run the model:
+
+```powershell
+python participants\aditi-Anirudh\deep-learning\chapter-02-machine-learning\assessment-01-svm-classification\src\app.py
+```
+
+## 10. Algorithm Steps
+
+1. Load and validate the Kaggle Superstore CSV.
+2. Remove duplicates and rows without target labels.
+3. Set `Segment` as the target and retain customer ID only for group splitting.
+4. Remove personal and identifier fields from features.
+5. Extract month, weekday, and shipping duration from dates.
+6. Split customers into training and test folds while preserving class ratios.
+7. Fit preprocessing and train Logistic Regression and Linear SVM candidates.
+8. Evaluate using grouped cross-validation and held-out test metrics.
+9. Compare results and recommend the model with the best cross-validation
+   macro F1.
