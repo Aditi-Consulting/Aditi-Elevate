@@ -4,12 +4,12 @@ Project Description
 This Python program manages student academic performance by collecting marks for three subjects, validating the entered marks, calculating total and average scores, assigning grades, and identifying the highest-performing student. The program uses exception handling to ensure that marks entered are valid and within the range of 0 to 100.
 
 Project Structure
-assignment_01/
+assessment-01/
 │
 ├── src/
 │   └── student_performance_analyze.py
 ├── tests/
-│   └── student_performance_test.py
+│   └── student_analyze_test.py
 │
 └── README.md
 
@@ -38,10 +38,13 @@ Enter marks for Subject 3: 75
 
 How to Run the Program
 Make sure Python is installed on your system.
-Open the terminal in the src directory.
+Open the terminal in the assessment-01 directory.
 
 Run the following command:
-python student_performance_analyze.py
+python src/student_performance_analyze.py
+
+To run the unit tests (from the assessment-01 directory):
+python -m unittest tests.student_analyze_test -v
 
 Enter the required student details and marks when prompted.
 Expected Output
@@ -94,7 +97,7 @@ The program continues to prompt the user until valid marks are entered.
 Python Concepts Used
 Functions
 Dictionaries
-Lists
+Lists (a list of student records, so students with the same name are kept separately)
 Loops (for, while)
 Conditional Statements (if-elif-else)
 Lambda Functions

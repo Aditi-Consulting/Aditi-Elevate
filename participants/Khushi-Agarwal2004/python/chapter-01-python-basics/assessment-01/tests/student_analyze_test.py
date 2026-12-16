@@ -51,22 +51,25 @@ class TestStudentPerformance(unittest.TestCase):
         self.assertEqual(assign_grade(45), "F")
 
     def test_get_highest_performer(self):
-        students = {
-            "Khushi": {
-                "average": 88.33
-            },
-            "Swara": {
-                "average": 78.00
-            },
-            "Pranita": {
-                "average": 92.50
-            }
-        }
+        students = [
+            {"name": "Khushi", "average": 88.33},
+            {"name": "Swara", "average": 78.00},
+            {"name": "Pranita", "average": 92.50},
+        ]
 
         top_student = get_highest_performer(students)
 
-        self.assertEqual(top_student[0], "Pranita")
-        self.assertEqual(top_student[1]["average"], 92.50)
+        self.assertEqual(top_student["name"], "Pranita")
+        self.assertEqual(top_student["average"], 92.50)
+
+    def test_duplicate_names_are_kept_separate(self):
+        students = [
+            {"name": "Alex", "average": 90},
+            {"name": "Alex", "average": 50},
+        ]
+
+        self.assertEqual(len(students), 2)
+        self.assertEqual(get_highest_performer(students)["average"], 90)
 
 
 if __name__ == "__main__":

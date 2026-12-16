@@ -1,10 +1,13 @@
 def count_vowels(text):
-    vowels=['a','e','i','o','u','A','E','I','O','U']
-    count=0
-    for i in text:
-        if i in vowels:
-            count+=1
-    print(f'Number of vowels:{count}')
+    """Return the number of vowels (upper or lower case) in text."""
+    vowels = "aeiouAEIOU"
+    count = 0
+    for ch in text:
+        if ch in vowels:
+            count += 1
+    return count
 
-name=input('Enter a string:')
-count_vowels(name)
+
+if __name__ == "__main__":
+    name = input('Enter a string:')
+    print(f'Number of vowels:{count_vowels(name)}')
