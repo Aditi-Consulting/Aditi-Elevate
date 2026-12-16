@@ -41,7 +41,7 @@ Make sure Python is installed on your system.
 Open the terminal in the src directory.
 
 Run the following command:
-python student_performance.py
+python student_performance_analyze.py
 
 Enter the required student details and marks when prompted.
 Expected Output
