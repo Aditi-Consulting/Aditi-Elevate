@@ -4,7 +4,8 @@ def count_vowels(text):
     for i in text:
         if i in vowels:
             count+=1
-    print(f'Number of vowels:{count}')
+    return count
 
 name=input('Enter a string:')
-count_vowels(name)
+vowels=count_vowels(name)
+print(f'Number of vowels in the string:{vowels}')

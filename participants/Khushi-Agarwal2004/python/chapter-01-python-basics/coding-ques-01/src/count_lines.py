@@ -1,12 +1,5 @@
-def count_lines(filename):
-    try:
-        with open(filename,'r') as file:
-            line_count=0
-            for line in file:
-                line_count+=1
-        print(f'Number of lines:{line_count}')
- 
-    except FileNotFoundError:
-        print('Error:File does not exist')
- 
-count_lines(r".\sample.txt")
+try:
+    with open(input("Enter the file name: "), "r") as file:
+        print(f"Number of lines in the file: {len(file.readlines())} ")
+except FileNotFoundError:
+    print("File not found. Please check the file path and try again.")

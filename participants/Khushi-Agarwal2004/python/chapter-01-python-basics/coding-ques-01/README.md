@@ -12,20 +12,6 @@ coding_ques_01/
 │
 └── README.md
 
-Source Code
-def count_lines(filename):
-    try:
-        with open(filename, 'r') as file:
-            line_count = 0
-            for line in file:
-                line_count += 1
-            print(f'Number of lines: {line_count}')
- 
-    except FileNotFoundError:
-        print('Error: File does not exist')
- 
-count_lines(r".\sample.txt")
-
 Sample Input (sample.txt)
 Khushi 
 Hi
@@ -38,6 +24,7 @@ Run the following command:
 python count_lines.py
 
 Expected Output
+Enter the file name:sample.txt
 Number of lines: 6
 The output is 6 because the sample.txt file contains six lines.
 

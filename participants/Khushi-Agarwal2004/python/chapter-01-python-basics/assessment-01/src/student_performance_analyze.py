@@ -42,11 +42,11 @@ def get_highest_performer(students):
     """
     Returns the student with the highest average.
     """
-    return max(students.items(), key=lambda x: x[1]["average"])
+    return max(students, key=lambda s: s["average"])
  
  
 def main():
-    students = {}
+    students = []
  
     try:
         num_students = int(input("Enter number of students: "))
@@ -69,17 +69,18 @@ def main():
             total, average = calculate_results(marks)
             grade = assign_grade(average)
  
-            students[name] = {
+            students.append({
+                "name": name,
                 "marks": marks,
                 "total": total,
                 "average": average,
                 "grade": grade
-            }
+            })
  
         print("\n===== STUDENT PERFORMANCE REPORT =====")
  
-        for name, details in students.items():
-            print(f"\nStudent: {name}")
+        for details in students:
+            print(f"\nStudent: {details['name']}")
             print(f"Marks: {details['marks']}")
             print(f"Total: {details['total']}")
             print(f"Average: {details['average']:.2f}")
@@ -88,8 +89,8 @@ def main():
         top_student = get_highest_performer(students)
  
         print("\n===== HIGHEST PERFORMER =====")
-        print(f"Name: {top_student[0]}")
-        print(f"Average Marks: {top_student[1]['average']:.2f}")
+        print(f"Name: {top_student['name']}")
+        print(f"Average Marks: {top_student['average']:.2f}")
  
     except ValueError:
         print("Please enter a valid number for student count.")
