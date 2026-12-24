@@ -1,0 +1,11 @@
+Order_ID,Date,Product,Quantity,Unit_Price,Region
+1001,2026-01-05,Laptop,2.0,55000.0,West
+1002,2026-01-06,Mouse,5.0,750.0,North
+1003,2026-01-07,Keyboard,3.0,1500.0,
+1004,2026-01-08,Monitor,,12000.0,South
+1005,2026-01-09,,4.0,2200.0,East
+1006,2026-01-10,Headphones,2.0,,West
+1007,2026-01-11,Mouse,6.0,750.0,North
+1008,2026-01-12,Laptop,1.0,55000.0,South
+1009,2026-01-13,Keyboard,,1500.0,East
+1010,2026-01-14,Monitor,3.0,12000.0,
