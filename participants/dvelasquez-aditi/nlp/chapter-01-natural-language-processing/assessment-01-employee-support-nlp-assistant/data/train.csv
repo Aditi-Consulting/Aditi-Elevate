@@ -1,0 +1,155 @@
+text,intent
+I forgot my password and cannot log in,password_reset
+Please reset my Windows password,password_reset
+My account is locked after too many attempts,password_reset
+How do I change my password before it expires,password_reset
+I can't sign in because my password expired,password_reset
+Unlock my account please,password_reset
+I need a new password for Okta,password_reset
+The password reset link is not working,password_reset
+Locked out of my login this morning,password_reset
+My MFA code is rejected and I cannot sign in,password_reset
+I got a new phone and need to re-register the authenticator app,password_reset
+It says incorrect credentials even though my password is right,password_reset
+Can someone reset the passcode on my account,password_reset
+I lost access to my account after changing the password,password_reset
+The VPN keeps disconnecting every few minutes,network_vpn
+I cannot connect to the VPN from home,network_vpn
+WiFi is very slow in the office,network_vpn
+No internet connection on my laptop,network_vpn
+The network drive is not reachable,network_vpn
+GlobalProtect is stuck on connecting,network_vpn
+My ethernet connection drops during calls,network_vpn
+I am unable to join the guest wireless network,network_vpn
+Internal sites do not load when I am remote,network_vpn
+AnyConnect fails with a timeout,network_vpn
+The wifi signal in the meeting room is weak,network_vpn
+DNS is not resolving our intranet address,network_vpn
+My connection to the office network is down,network_vpn
+Remote access tunnel will not establish,network_vpn
+Please install Visual Studio Code on my machine,software_install
+I need Adobe Acrobat installed,software_install
+How can I get Docker on my laptop,software_install
+The installation of Python fails halfway,software_install
+I would like Tableau added to my computer,software_install
+Can you update Chrome to the latest version,software_install
+Setup for Zoom gives an administrator rights error,software_install
+I need a license for Microsoft Visio,software_install
+Where can I download the approved PDF editor,software_install
+Upgrade my Office suite please,software_install
+The software center does not show Slack,software_install
+I want to uninstall an old application and install the new one,software_install
+Need Git set up for my new project,software_install
+The installer asks for admin credentials,software_install
+My laptop will not turn on,hardware_issue
+The screen on my laptop is cracked,hardware_issue
+My keyboard has keys that are stuck,hardware_issue
+The mouse stopped working,hardware_issue
+External monitor shows no signal,hardware_issue
+The battery drains in less than an hour,hardware_issue
+My computer is overheating and the fan is very loud,hardware_issue
+The printer is jammed and will not print,hardware_issue
+The webcam is not detected,hardware_issue
+No sound from my headset,hardware_issue
+I spilled coffee on my keyboard,hardware_issue
+The docking station does not charge the laptop,hardware_issue
+I need a replacement charger,hardware_issue
+The computer shows a blue screen and restarts,hardware_issue
+Outlook is not receiving new emails,email_issue
+I cannot send messages from my mailbox,email_issue
+My mailbox is full,email_issue
+Emails are stuck in the outbox,email_issue
+Outlook calendar invites are not showing,email_issue
+How do I set up an out of office reply,email_issue
+Attachments will not open in my email,email_issue
+I am getting bounce back messages from clients,email_issue
+The shared mailbox disappeared from Outlook,email_issue
+Email is not syncing on my phone,email_issue
+My email signature is missing,email_issue
+Important messages keep landing in junk,email_issue
+Outlook crashes when I open a message,email_issue
+I cannot find an email I deleted yesterday,email_issue
+I need access to the finance SharePoint folder,access_request
+Please grant me permission to the HR system,access_request
+Can I get admin rights on the test server,access_request
+Add me to the engineering distribution group,access_request
+I need a Salesforce account for my new role,access_request
+Requesting read access to the reporting database,access_request
+My new hire needs access to Jira,access_request
+I get access denied on the team drive,access_request
+How do I request access to the GitHub organization,access_request
+Please add my colleague to the Teams channel,access_request
+I need permissions to view the payroll dashboard,access_request
+Remove access for a contractor who left,access_request
+Give me editor rights on the project site,access_request
+I am not authorized to open the Confluence space,access_request
+I clicked a link in a suspicious email,security_incident
+I think my account has been hacked,security_incident
+I received a phishing message asking for my credentials,security_incident
+My laptop was stolen,security_incident
+There is ransomware on my screen demanding payment,security_incident
+Antivirus detected a trojan on my computer,security_incident
+Someone logged into my account from another country,security_incident
+I accidentally sent confidential data to the wrong person,security_incident
+I lost my work phone with company data,security_incident
+Strange pop ups and programs I did not install are appearing,security_incident
+A caller pretending to be IT asked for my password,security_incident
+I entered my password on a fake website,security_incident
+I found an unknown USB drive and plugged it in,security_incident
+My files have been encrypted and I cannot open them,security_incident
+Help me recover my account login,password_reset
+The system keeps saying my password is invalid,password_reset
+I need to set up multi factor authentication again,password_reset
+Single sign on is asking me to log in over and over,password_reset
+The verification code never arrives so I cannot log in,password_reset
+Change of password needed for my domain account,password_reset
+My sign in is blocked,password_reset
+I entered the wrong password too often,password_reset
+The network keeps dropping,network_vpn
+My VPN session ends unexpectedly,network_vpn
+I have no connectivity at my desk,network_vpn
+Downloading files over the network takes forever,network_vpn
+The wireless will not connect,network_vpn
+I cannot access the file server over VPN,network_vpn
+Video calls lag because of the connection,network_vpn
+The router in our area seems to be offline,network_vpn
+I want a new application on my computer,software_install
+Can IT deploy this tool to my device,software_install
+I require software for video editing,software_install
+How do I obtain a licensed copy of the program,software_install
+The update for the application will not install,software_install
+Please set up the development tools I need,software_install
+Is this program available for employees to download,software_install
+Could you add a plugin to my editor,software_install
+The device will not power on,hardware_issue
+Something is physically broken on my computer,hardware_issue
+The laptop makes a clicking noise,hardware_issue
+My screen has gone black,hardware_issue
+The USB ports stopped working,hardware_issue
+Printing comes out blank,hardware_issue
+The microphone on my machine does not pick up anything,hardware_issue
+I need a new monitor because mine is faulty,hardware_issue
+My inbox has stopped updating,email_issue
+Messages I send never arrive,email_issue
+I am not able to open my mailbox,email_issue
+Email search returns nothing,email_issue
+I keep getting duplicate emails,email_issue
+The distribution list is rejecting my message,email_issue
+My mail rules are not running,email_issue
+Webmail shows an error when loading messages,email_issue
+I need to be given access to a system,access_request
+Please approve my permission request for the folder,access_request
+Can you enable my account in the CRM,access_request
+I require write access to the repository,access_request
+My role changed and I need different permissions,access_request
+Grant our team access to the analytics workspace,access_request
+I cannot view the project files because I lack permission,access_request
+Onboarding a contractor who needs system access,access_request
+There was a login to my account that I do not recognise,security_incident
+I suspect my computer has a virus,security_incident
+Someone unknown is controlling my mouse,security_incident
+I received an email asking me to buy gift cards,security_incident
+Company information may have been leaked,security_incident
+A stranger accessed our files,security_incident
+I downloaded something that looks malicious,security_incident
+My badge and laptop went missing,security_incident
