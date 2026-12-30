@@ -1,0 +1,25 @@
+text,intent
+I don't remember my login password,password_reset
+Account locked out again,password_reset
+The VPN will not let me in from the hotel,network_vpn
+Internet is really slow today,network_vpn
+Can I have Postman installed,software_install
+Need the latest version of Teams on my PC,software_install
+My monitor keeps flickering,hardware_issue
+The trackpad is not responding,hardware_issue
+I have not received any mail since noon,email_issue
+Outlook keeps asking to repair the mailbox,email_issue
+I need permission to open the sales folder,access_request
+Please give our intern access to Jira,access_request
+I got a weird email with an attachment and opened it,security_incident
+Someone is using my account without my permission,security_incident
+What is the cafeteria menu today,unknown
+How many vacation days do I have left,unknown
+Book a flight to Chicago,unknown
+When will salaries be paid,unknown
+Tell me a joke,unknown
+The air conditioning is too cold,unknown
+Who won the game last night,unknown
+I want to change my health insurance plan,unknown
+Where can I park my car,unknown
+Recommend a good restaurant nearby,unknown

@@ -1,0 +1,46 @@
+text,intent,entities,urgency,sentiment
+"My password stopped working and I have a client demo in an hour, urgent!",password_reset,,high,negative
+How can I reset my Okta password when convenient,password_reset,APPLICATION:Okta,low,neutral
+I'm locked out of SAP,password_reset,APPLICATION:SAP,medium,neutral
+The sign in page rejects my credentials on my iPhone,password_reset,DEVICE:iPhone,medium,negative
+Forgot the passcode for my account,password_reset,,medium,neutral
+VPN drops constantly on Windows 11 and it is really frustrating,network_vpn,OPERATING_SYSTEM:Windows 11,medium,negative
+Cannot reach the shared drive from the Austin office,network_vpn,LOCATION:Austin,medium,neutral
+Whole team has no network and production is down,network_vpn,,high,negative
+Error 809 when starting the VPN on my MacBook,network_vpn,ERROR_CODE:809;DEVICE:MacBook,medium,neutral
+The wireless is terribly slow on floor 3,network_vpn,LOCATION:floor 3,medium,negative
+Could you install IntelliJ on my ThinkPad whenever you get a chance,software_install,APPLICATION:IntelliJ;DEVICE:ThinkPad,low,neutral
+Zoom installation fails with error 0x80070643,software_install,APPLICATION:Zoom;ERROR_CODE:0x80070643,medium,negative
+I need Power BI Desktop for a report due today,software_install,APPLICATION:Power BI,high,neutral
+Please update Slack on my Ubuntu workstation,software_install,APPLICATION:Slack;OPERATING_SYSTEM:Ubuntu;DEVICE:workstation,medium,neutral
+Is there a way to get AutoCAD,software_install,APPLICATION:AutoCAD,medium,neutral
+"My Dell laptop is completely dead and I can't work",hardware_issue,DEVICE:laptop,high,negative
+The second monitor is blank after docking,hardware_issue,DEVICE:monitor,medium,neutral
+Printer in Room 204 is out of order,hardware_issue,DEVICE:Printer;LOCATION:Room 204,medium,negative
+"No rush, but my mouse scroll wheel is a bit sticky",hardware_issue,DEVICE:mouse,low,neutral
+The headset microphone is broken,hardware_issue,DEVICE:headset,medium,negative
+Outlook won't sync on my iPad,email_issue,APPLICATION:Outlook;DEVICE:iPad,medium,negative
+"My emails to vendors keep bouncing, please help asap",email_issue,,high,negative
+How do I add a signature in Outlook,email_issue,APPLICATION:Outlook,medium,neutral
+Ticket INC0012345 about my full mailbox is still open,email_issue,TICKET_ID:INC0012345,medium,neutral
+Thanks for the help earlier but my inbox is still not updating,email_issue,,medium,negative
+I need access to Salesforce by end of day,access_request,APPLICATION:Salesforce,high,neutral
+Please grant me permission to the marketing SharePoint,access_request,APPLICATION:SharePoint,medium,neutral
+Can you add me to the GitHub team when you have time,access_request,APPLICATION:GitHub,low,neutral
+Access denied error 403 on Confluence,access_request,ERROR_CODE:403;APPLICATION:Confluence,medium,negative
+Our new analyst in London needs access to Workday,access_request,LOCATION:London;APPLICATION:Workday,medium,neutral
+I think I just gave my password to a phishing site,security_incident,,high,negative
+My MacBook was stolen from my car,security_incident,DEVICE:MacBook,high,negative
+Defender flagged malware on this PC,security_incident,DEVICE:PC,high,negative
+Got a suspicious text claiming to be our CEO,security_incident,,high,negative
+Somebody I don't know signed in to my Gmail,security_incident,APPLICATION:Gmail,high,negative
+Can you tell me the company holiday schedule,unknown,,medium,neutral
+I want to apply for parental leave,unknown,,medium,neutral
+What's the weather like in Boston,unknown,LOCATION:Boston,medium,neutral
+Order more whiteboard markers,unknown,,medium,neutral
+How do I submit my travel expenses,unknown,,medium,neutral
+My paycheck amount looks wrong,unknown,,medium,negative
+Can I bring my dog to work,unknown,,medium,neutral
+Schedule a meeting with my manager,unknown,,medium,neutral
+The coffee machine is broken,unknown,,medium,negative
+asdkjh qweoiu zxcmnb,unknown,,medium,neutral
