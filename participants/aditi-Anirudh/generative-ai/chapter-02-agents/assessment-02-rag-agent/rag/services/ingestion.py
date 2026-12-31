@@ -10,6 +10,7 @@ def ingest_document(
     document_id: str,
     document_path: str,
     progress_callback=None,
+    filename: str | None = None,
 ):
     """
     Ingest a document into the user's FAISS index.
@@ -21,7 +22,7 @@ def ingest_document(
     """
 
     # Extract the original filename
-    filename = Path(document_path).name
+    filename = filename or Path(document_path).name
 
     # Stage 1: Extract document text
     pages = load_document(document_path)

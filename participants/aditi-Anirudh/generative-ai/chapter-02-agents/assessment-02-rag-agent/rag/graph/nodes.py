@@ -1,4 +1,6 @@
 
+import re
+
 from langchain_ollama import ChatOllama
 
 from langchain_core.messages import (
@@ -40,6 +42,11 @@ def retrieve_node(state: RAGState) -> dict:
     }
 
 
+FALLBACK_ANSWER = (
+    "I couldn't find an answer to that in your uploaded documents."
+)
+
+
 # =========================================================
 # GENERATION NODE
 # =========================================================
@@ -48,6 +55,13 @@ def generate_node(state: RAGState) -> dict:
 
     context = state.get("context", "")
     messages = state.get("messages", [])
+
+    # Never let the model answer without document evidence.
+    if not context:
+        return {
+            "answer": FALLBACK_ANSWER,
+            "messages": [AIMessage(content=FALLBACK_ANSWER)],
+        }
 
     system_prompt = f"""
 You are a helpful Retrieval-Augmented Generation assistant.
@@ -87,6 +101,13 @@ RETRIEVED DOCUMENT CONTEXT:
     response = llm.invoke(conversation_messages)
 
     answer = response.content
+
+    # The small local model often omits inline markers.
+    if not re.search(r"\[\d+\]", answer):
+        markers = "".join(
+            f"[{source['source']}]" for source in state.get("sources", [])
+        )
+        answer = f"{answer.rstrip()}\n\nSources: {markers}"
 
     return {
         "answer": answer,

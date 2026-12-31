@@ -1,5 +1,5 @@
 
-from rag.config import TOP_K
+from rag.config import TOP_K, MAX_DISTANCE
 from rag.tools.vector_store import load_user_index
 
 
@@ -38,6 +38,9 @@ def retrieve_documents(
 
         # Defence in depth: verify ownership.
         if document.metadata.get("user_id") != user_id:
+            continue
+
+        if score > MAX_DISTANCE:
             continue
 
         retrieved_chunks.append({

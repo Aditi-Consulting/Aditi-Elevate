@@ -78,7 +78,8 @@ class InvestigationAgent:
 
         self.llm = ChatOllama(
             model=os.getenv(
-                "INVESTIGATION_MODEL"
+                "INVESTIGATION_MODEL",
+                "qwen2.5-coder:1.5b"
             ),
             base_url=os.getenv(
                 "OLLAMA_BASE_URL",

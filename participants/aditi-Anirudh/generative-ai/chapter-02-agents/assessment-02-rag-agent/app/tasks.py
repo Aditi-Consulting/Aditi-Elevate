@@ -70,6 +70,7 @@ def process_document_ingestion(
             document_id=document_id,
             document_path=document_path,
             progress_callback=update_stage,
+            filename=document.filename,
         )
 
         update_document_ingestion_status(

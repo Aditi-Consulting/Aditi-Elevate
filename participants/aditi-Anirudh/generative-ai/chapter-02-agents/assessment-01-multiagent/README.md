@@ -172,9 +172,9 @@ assessment-01-multiagent/
 
 ## Prerequisites
 
-- Python 3.10 or later.
+- Python 3.11 or 3.12.
 - Ollama installed.
-- Laya Router dependencies installed.
+- Internet access on first run: Laya downloads its model from Hugging Face.
 - Qwen2.5-Coder 1.5B model available locally.
 
 ## Installation
@@ -204,6 +204,8 @@ Activate on Windows PowerShell:
 pip install -r requirements.txt
 ```
 
+This includes LangGraph and Laya (`laya==0.7.1`, which also installs PyTorch and Transformers, so the download is large).
+
 ### 4. Download the Ollama model
 
 ```bash
@@ -214,18 +216,15 @@ Make sure Ollama is running.
 
 ### 5. Configure environment variables
 
-Create a `.env` file in the project root:
+Optional. The values below are the defaults, apart from `API_ALLOWED_HOSTS`. To change them, create a `.env` file in the project root:
 
 ```env
 OLLAMA_BASE_URL=http://localhost:11434
-OLLAMA_MODEL=laya
 INVESTIGATION_MODEL=qwen2.5-coder:1.5b
 API_ALLOWED_HOSTS=localhost,127.0.0.1
 ```
 
 Do not commit your `.env` file.
-
-Note: Laya Router must be installed and configured according to its package requirements.
 
 ## Running the Application
 
